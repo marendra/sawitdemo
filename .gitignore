@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+.output/
+.svelte-kit/
+build/
+.vercel/
+.netlify/
+.wrangler/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Wrangler
+.wrangler/
+.dev.vars
