@@ -335,11 +335,45 @@
 		</div>
 	</div>
 
+	<!-- Floating Panel Toggle Button (mobile) -->
+	<button
+		class="panel-toggle"
+		class:hidden={panelState === 'expanded'}
+		onclick={togglePanel}
+		aria-label="Open analysis panel"
+	>
+		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+			<polyline points="18 15 12 9 6 15" />
+		</svg>
+	</button>
+
+	<!-- Data Attribution -->
+	<div class="attribution">
+		<span>ESA Biomass CCI Collection 2</span>
+		<span class="attr-sep">&middot;</span>
+		<span>Copernicus Topography</span>
+		<span class="attr-sep">&middot;</span>
+		<span>OpenStreetMap</span>
+	</div>
+
 	<!-- Bottom Sheet -->
 	<div class="bottom-sheet" class:expanded={panelState === 'expanded'}>
-		<!-- Drag Handle -->
-		<button class="sheet-handle" onclick={togglePanel} aria-label="Toggle panel">
+		<!-- Clickable Header Area -->
+		<button class="sheet-header" onclick={togglePanel} aria-label="Toggle analysis panel">
 			<div class="handle-bar"></div>
+			<span class="sheet-title">
+				{#if panelState === 'expanded'}
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<polyline points="6 9 12 15 18 9" />
+					</svg>
+					Collapse
+				{:else}
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<polyline points="18 15 12 9 6 15" />
+					</svg>
+					Expand analysis
+				{/if}
+			</span>
 		</button>
 
 		<!-- Tab Switcher -->
@@ -840,7 +874,7 @@
 		background: #1a1a2e;
 		border-radius: 20px 20px 0 0;
 		max-height: 45vh;
-		min-height: 120px;
+		min-height: 60px;
 		display: flex;
 		flex-direction: column;
 		transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -851,13 +885,20 @@
 		max-height: 75vh;
 	}
 
-	.sheet-handle {
+	.sheet-header {
 		display: flex;
-		justify-content: center;
-		padding: 10px 0 4px;
+		flex-direction: column;
+		align-items: center;
+		padding: 12px 16px 8px;
 		background: none;
 		border: none;
 		cursor: pointer;
+		gap: 6px;
+		touch-action: manipulation;
+	}
+
+	.sheet-header:hover {
+		background: rgba(255, 255, 255, 0.02);
 	}
 
 	.handle-bar {
@@ -865,6 +906,73 @@
 		height: 4px;
 		background: rgba(255, 255, 255, 0.2);
 		border-radius: 2px;
+	}
+
+	.sheet-title {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 11px;
+		color: #666;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+
+	/* ─── Floating Panel Toggle ─── */
+	.panel-toggle {
+		position: absolute;
+		bottom: 20px;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 999;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: rgba(26, 26, 46, 0.9);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		color: #fff;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+	}
+
+	.panel-toggle:hover {
+		background: rgba(0, 204, 102, 0.2);
+		border-color: rgba(0, 204, 102, 0.4);
+	}
+
+	.panel-toggle.hidden {
+		opacity: 0;
+		pointer-events: none;
+		transform: translateX(-50%) translateY(10px);
+	}
+
+	/* ─── Attribution ─── */
+	.attribution {
+		position: absolute;
+		bottom: 4px;
+		left: 8px;
+		z-index: 500;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 4px 8px;
+		background: rgba(0, 0, 0, 0.6);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		border-radius: 6px;
+		font-size: 9px;
+		color: rgba(255, 255, 255, 0.6);
+		pointer-events: none;
+	}
+
+	.attr-sep {
+		opacity: 0.4;
 	}
 
 	/* ─── Tabs ─── */
@@ -1317,8 +1425,25 @@
 			max-height: calc(100vh - 40px);
 		}
 
-		.sheet-handle {
-			display: none;
+		.sheet-title {
+			font-size: 10px;
+		}
+
+		.panel-toggle {
+			left: auto;
+			right: 460px;
+			bottom: 40px;
+			transform: none;
+		}
+
+		.panel-toggle.hidden {
+			transform: translateY(10px);
+		}
+
+		.attribution {
+			bottom: 8px;
+			left: 12px;
+			font-size: 10px;
 		}
 
 		.estate-selector {
@@ -1333,6 +1458,11 @@
 			right: 32px;
 			bottom: 32px;
 			max-height: calc(100vh - 64px);
+		}
+
+		.panel-toggle {
+			right: 490px;
+			bottom: 50px;
 		}
 
 		:global(.leaflet-control-zoom) {
