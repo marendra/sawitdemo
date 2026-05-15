@@ -376,43 +376,44 @@
 			</span>
 		</button>
 
-		<!-- Tab Switcher -->
-		<div class="tab-bar">
-			<button
-				class="tab"
-				class:active={mode === 'compliance'}
-				onclick={() => setMode('compliance')}
-			>
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-					<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-				</svg>
-				Compliance
-			</button>
-			<button
-				class="tab"
-				class:active={mode === 'ganoderma'}
-				onclick={() => setMode('ganoderma')}
-			>
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-					<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-					<path d="M12 8v8" />
-					<path d="M8 12h8" />
-				</svg>
-				Ganoderma
-			</button>
-		</div>
-
-		<!-- Sheet Content -->
-		<div class="sheet-content">
-			{#if !selectedPolygon}
-				<div class="empty-state">
-					<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5">
-						<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-						<circle cx="12" cy="10" r="3" />
+		{#if panelState === 'expanded'}
+			<!-- Tab Switcher -->
+			<div class="tab-bar">
+				<button
+					class="tab"
+					class:active={mode === 'compliance'}
+					onclick={() => setMode('compliance')}
+				>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
 					</svg>
-					<p>Select an estate on the map to begin analysis</p>
-				</div>
-			{:else}
+					Compliance
+				</button>
+				<button
+					class="tab"
+					class:active={mode === 'ganoderma'}
+					onclick={() => setMode('ganoderma')}
+				>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+						<path d="M12 8v8" />
+						<path d="M8 12h8" />
+					</svg>
+					Ganoderma
+				</button>
+			</div>
+
+			<!-- Sheet Content -->
+			<div class="sheet-content">
+				{#if !selectedPolygon}
+					<div class="empty-state">
+						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5">
+							<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+							<circle cx="12" cy="10" r="3" />
+						</svg>
+						<p>Select an estate on the map to begin analysis</p>
+					</div>
+				{:else}
 				<!-- Selected Estate Info -->
 				<div class="estate-info">
 					<div class="estate-info-text">
@@ -636,6 +637,7 @@
 				{/if}
 			{/if}
 		</div>
+		{/if}
 	</div>
 </div>
 
